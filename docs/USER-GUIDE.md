@@ -176,6 +176,12 @@ VoiceLevel --backend core-audio -l 1 --input-device "MacBook Pro Microphone" --o
 channels); `--help` lists the backends and the rest. On macOS it's `VoiceLevel.app`, on
 Windows `VoiceLevel.exe`, and on Linux the bare `VoiceLevel` binary in the zip.
 
+Without `--input-device` no microphone is connected, so just double-clicking the app plays
+nothing. The first time you give it one, macOS asks for the microphone: for Terminal when you
+run the command there, or for VoiceLevel when you open the app with
+`open VoiceLevel.app --args …`. If it was refused, the input is silent until you turn it on in
+System Settings → Privacy & Security → Microphone.
+
 ---
 
 ## Troubleshooting

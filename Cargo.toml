@@ -24,6 +24,11 @@ egui = "0.31"
 image = { version = "0.25", default-features = false, features = ["png"] }
 atomic_float = "1"
 
+# Asks macOS for the microphone in the standalone (src/main.rs). A verbatim copy of av-launcher's
+# src-tauri/crates/permissions: change it there. Only main.rs may name it, never the plugin.
+[target.'cfg(target_os = "macos")'.dependencies]
+permissions = { path = "crates/permissions" }
+
 [profile.release]
 lto = "thin"
 strip = "symbols"

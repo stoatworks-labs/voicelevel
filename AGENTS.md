@@ -92,6 +92,9 @@ and is not a mistake; `ATTRIBUTIONS.md` (generated) says so.
   nih_plug_xtask takes the topmost ancestor holding a `Cargo.toml` as the workspace root, and
   writes to that checkout's `target/bundled/`. Plain `cargo build`/`cargo test` in the
   worktree are fine; only bundle from a checkout with no `Cargo.toml` above it.
+- **`crates/permissions` is a verbatim copy** of av-launcher's `src-tauri/crates/permissions`:
+  change it there. Only `src/main.rs` may use it, so a plugin never asks a host's user for
+  anything.
 - The standalone's `-l` flag takes the layout **index** (1 = Mono, 2 = Stereo), not a name,
   and the CoreAudio backend refuses a device whose channel count differs from the layout.
 - `clap-validator` fails four tests on **every** nih-plug plugin (nih-plug commit de42101):
